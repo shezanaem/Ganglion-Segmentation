@@ -1,0 +1,2 @@
+model,epoch,loss,metric
+yolov8-seg,1,0.35,0.89

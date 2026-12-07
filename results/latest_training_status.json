@@ -1,0 +1,5 @@
+{
+  "model": "yolov8-seg",
+  "last_epoch": 1,
+  "latest_metric": 0.89
+}
