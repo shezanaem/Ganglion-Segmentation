@@ -1,0 +1,112 @@
+{
+  "n_samples": 8,
+  "n_groups": 7,
+  "bootstrap": "cluster (slides/patients)",
+  "dice": [
+    0.5000000001348556,
+    0.14285714316418144,
+    0.7500000000942135
+  ],
+  "iou": [
+    0.5000000001348556,
+    0.14285714316418144,
+    0.7500000000942135
+  ],
+  "accuracy": [
+    0.25,
+    0.0,
+    0.5714285714285714
+  ],
+  "sensitivity": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "specificity": [
+    1.0,
+    0.0,
+    1.0
+  ],
+  "precision_macro": [
+    0.125,
+    0.0,
+    0.2857142857142857
+  ],
+  "recall_macro": [
+    0.5,
+    0.0,
+    0.5
+  ],
+  "f1_macro": [
+    0.2,
+    0.0,
+    0.36363636363636365
+  ],
+  "precision_weighted": [
+    0.0625,
+    0.0,
+    0.32653061224489793
+  ],
+  "recall_weighted": [
+    0.25,
+    0.0,
+    0.5714285714285714
+  ],
+  "f1_weighted": [
+    0.1,
+    0.0,
+    0.41558441558441556
+  ],
+  "det_precision": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "det_recall": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "det_f1": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "per_class": {
+    "diseased": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 6
+    },
+    "non_diseased": {
+      "precision": 0.25,
+      "recall": 1.0,
+      "f1": 0.4,
+      "support": 2
+    }
+  },
+  "confusion_matrix": [
+    [
+      0,
+      6
+    ],
+    [
+      0,
+      2
+    ]
+  ],
+  "roc_auc": 0.41666666666666663,
+  "pr_auc_non_diseased": 0.24285714285714285,
+  "roc_auc_ci": [
+    0.0,
+    0.7860119047619049
+  ],
+  "consistency_warnings": [],
+  "definitions": {
+    "dice_iou": "Pixel level, mean over test tiles. Prediction = union of kept instances/boxes (Faster R-CNN: filled boxes, a proxy); ground truth = union of expert polygons. Pixel-F1 equals Dice.",
+    "detection": "Region level, IoU>=0.5, class-agnostic greedy matching of predicted boxes to boxes of ground-truth connected regions; micro-averaged over all test tiles.",
+    "classification": "Tile level, diseased (positive) vs non-diseased. Precision/recall/F1 reported for the same averaging scheme (macro or weighted).",
+    "ci": "95% percentile CI, cluster bootstrap over slides/patients (1000 resamples)."
+  }
+}

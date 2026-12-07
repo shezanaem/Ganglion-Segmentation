@@ -1,0 +1,32 @@
+{
+  "data_root": null,
+  "work_dir": null,
+  "output_dir": null,
+  "mixed_policy": "diseased",
+  "seed": 42,
+  "val_fraction": 0.15,
+  "test_fraction": 0.15,
+  "patient_map": null,
+  "workers": 0,
+  "device": "auto",
+  "smoke": false,
+  "force_prepare": false,
+  "ablation": true,
+  "arms": [
+    "baseline",
+    "clahe",
+    "aug",
+    "both"
+  ],
+  "resume": false,
+  "tile": 320,
+  "stride": 240,
+  "epochs": 100,
+  "batch_size": 16,
+  "lr": 0.005,
+  "patience": 15,
+  "weights": "yolov8n-seg.pt",
+  "clahe": false,
+  "no_aug": false,
+  "no_plots": false
+}

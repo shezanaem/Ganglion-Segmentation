@@ -1,0 +1,7 @@
+split,category,images,source_microphotographs,groups_split_unit,patches_L1,patches_L2,patches_L3,patches_L4
+test,diseased,91,32,32,9100,2275,364,91
+test,non_diseased,52,18,18,5200,1300,208,52
+train,diseased,428,148,148,42800,10700,1712,428
+train,non_diseased,240,82,82,24000,6000,960,240
+val,diseased,90,32,32,9000,2250,360,90
+val,non_diseased,54,18,18,5400,1350,216,54

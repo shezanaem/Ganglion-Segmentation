@@ -1,0 +1,29 @@
+{
+  "unique_image_files": 955,
+  "source_microphotographs": 330,
+  "after_routing": {
+    "diseased": 609,
+    "non_diseased": 346
+  },
+  "split": {
+    "train": {
+      "images": 668,
+      "groups": 230
+    },
+    "val": {
+      "images": 144,
+      "groups": 50
+    },
+    "test": {
+      "images": 143,
+      "groups": 50
+    }
+  },
+  "patches_per_level": {
+    "L1_64px": 95500,
+    "L2_128px": 23875,
+    "L3_320px": 3820,
+    "L4_640px": 955
+  },
+  "total_patches": 124150
+}

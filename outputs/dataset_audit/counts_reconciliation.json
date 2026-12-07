@@ -1,0 +1,29 @@
+{
+  "unique_image_files": 955,
+  "unique_source_microphotographs": 330,
+  "versions_per_source": {
+    "1": 13,
+    "2": 9,
+    "3": 308
+  },
+  "image_size_counts": {
+    "640x640": 955
+  },
+  "per_class_image_counts_(multi-label)": {
+    "0": 3,
+    "1": 217,
+    "2": 304,
+    "3": 392,
+    "4": 73
+  },
+  "sum_over_classes_incl_class0": 989,
+  "sum_over_classes_excl_class0": 986,
+  "files_with_more_than_one_class": 34,
+  "files_with_box_rows_(class cx cy w h)": 41,
+  "files_without_any_valid_annotation": 0,
+  "unique_files_by_routed_category": {
+    "diseased": 609,
+    "non_diseased": 346
+  },
+  "explanation": "989 = sum of the per-class image counts INCLUDING class '0' and counting multi-class files once per class (the '989' of Table 4); 986 = the same sum without class '0' (the '986' of Figure 5); 955 = unique image files (the '955' of Table 6 / Figure 9: 955 x 100 = 95,500 level-1 patches). The 955 files originate from only 330 distinct source microphotographs (each exported in up to 3 photometrically augmented versions), and the files carry no patient identifier."
+}

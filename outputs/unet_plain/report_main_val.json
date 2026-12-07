@@ -1,0 +1,112 @@
+{
+  "n_samples": 1080,
+  "n_groups": 50,
+  "bootstrap": "cluster (slides/patients)",
+  "dice": [
+    0.40089768372145407,
+    0.3083904390252103,
+    0.4891337892747494
+  ],
+  "iou": [
+    0.3159288874310162,
+    0.24170901105548817,
+    0.38843098470385695
+  ],
+  "accuracy": [
+    0.6907407407407408,
+    0.572829648710792,
+    0.7895271609833465
+  ],
+  "sensitivity": [
+    0.792,
+    0.6570488410596026,
+    0.8854073329830953
+  ],
+  "specificity": [
+    0.46060606060606063,
+    0.29471376738560773,
+    0.6595817050224344
+  ],
+  "precision_macro": [
+    0.6314682726599825,
+    0.5243870646593328,
+    0.7299906041520463
+  ],
+  "recall_macro": [
+    0.6263030303030304,
+    0.523110682302213,
+    0.7290999584370356
+  ],
+  "f1_macro": [
+    0.6285204668004071,
+    0.5199287156557602,
+    0.7226141892322028
+  ],
+  "precision_weighted": [
+    0.685120075664117,
+    0.5685091170677348,
+    0.8134911754782372
+  ],
+  "recall_weighted": [
+    0.6907407407407408,
+    0.572829648710792,
+    0.7895271609833466
+  ],
+  "f1_weighted": [
+    0.6876438040287784,
+    0.564524374857103,
+    0.7941603548123201
+  ],
+  "det_precision": [
+    0.2694736842105263,
+    0.21646450658924907,
+    0.32339443769524473
+  ],
+  "det_recall": [
+    0.39113827349121466,
+    0.2945276389052769,
+    0.4933135758117573
+  ],
+  "det_f1": [
+    0.3191025241508258,
+    0.2513743922081939,
+    0.38539266229690555
+  ],
+  "per_class": {
+    "diseased": {
+      "precision": 0.7694300518134715,
+      "recall": 0.792,
+      "f1": 0.780551905387648,
+      "support": 750
+    },
+    "non_diseased": {
+      "precision": 0.4935064935064935,
+      "recall": 0.46060606060606063,
+      "f1": 0.47648902821316613,
+      "support": 330
+    }
+  },
+  "confusion_matrix": [
+    [
+      594,
+      156
+    ],
+    [
+      178,
+      152
+    ]
+  ],
+  "roc_auc": 0.6605979797979797,
+  "pr_auc_non_diseased": 0.43024630859336066,
+  "roc_auc_ci": [
+    0.48299906412312527,
+    0.8126511622620144
+  ],
+  "consistency_warnings": [],
+  "definitions": {
+    "dice_iou": "Pixel level, mean over test tiles. Prediction = union of kept instances/boxes (Faster R-CNN: filled boxes, a proxy); ground truth = union of expert polygons. Pixel-F1 equals Dice.",
+    "detection": "Region level, IoU>=0.5, class-agnostic greedy matching of predicted boxes to boxes of ground-truth connected regions; micro-averaged over all test tiles.",
+    "classification": "Tile level, diseased (positive) vs non-diseased. Precision/recall/F1 reported for the same averaging scheme (macro or weighted).",
+    "ci": "95% percentile CI, cluster bootstrap over slides/patients (1000 resamples)."
+  }
+}

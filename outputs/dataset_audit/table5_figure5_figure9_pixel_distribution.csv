@@ -1,0 +1,8 @@
+level,name,images,total_pixels,foreground_pixels,foreground_pct,background_pct
+class,0 0,3,1228800,252,0.02,99.98
+class,1 GANGLION-CELLS-AND-NERVES,217,88883200,3085238,3.47,96.53
+class,2 GANGLION-CELLS-non diseased,304,124518400,883593,0.71,99.29
+class,3 diseased,392,160563200,4494065,2.8,97.2
+class,4 non diseased,73,29900800,271821,0.91,99.09
+routed category,diseased,609,249446400,7624600,3.06,96.94
+routed category,non_diseased,346,141721600,1100256,0.78,99.22

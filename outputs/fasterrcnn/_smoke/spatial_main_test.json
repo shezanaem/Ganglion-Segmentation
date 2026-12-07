@@ -1,0 +1,35 @@
+{
+  "centroid_error": [
+    NaN,
+    NaN,
+    NaN
+  ],
+  "hausdorff": [
+    NaN,
+    NaN,
+    NaN
+  ],
+  "size_stratified_dice": [
+    {
+      "tier": 1,
+      "mean_dice": 0.3333333339727853,
+      "std": 0.5773502686358442,
+      "n": 3,
+      "mean_gt_area": 833.0
+    },
+    {
+      "tier": 2,
+      "mean_dice": 3.131765553912087e-10,
+      "std": 7.487952637224516e-12,
+      "n": 2,
+      "mean_gt_area": 3194.0
+    },
+    {
+      "tier": 3,
+      "mean_dice": 1.0862702179786532e-10,
+      "std": 1.1307115072424448e-10,
+      "n": 3,
+      "mean_gt_area": 21186.666666666668
+    }
+  ]
+}

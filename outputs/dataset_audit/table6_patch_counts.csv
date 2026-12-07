@@ -1,0 +1,6 @@
+patch_level,patch_size_px,patches_per_640x640_image,number_of_patches
+1,64 x 64,100,95500
+2,128 x 128,25,23875
+3,320 x 320,4,3820
+4,640 x 640,1,955
+total,,,124150

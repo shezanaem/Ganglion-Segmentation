@@ -1,0 +1,6 @@
+class_id,class_name,images_containing_class (multi-label),images_with_only_this_class,pct_of_unique_files,routed_to
+0,0,3,0,0.3,(none)
+1,GANGLION-CELLS-AND-NERVES,217,192,22.7,diseased
+2,GANGLION-CELLS-non diseased,304,279,31.8,non_diseased
+3,diseased,392,383,41.0,diseased
+4,non diseased,73,67,7.6,non_diseased

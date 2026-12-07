@@ -1,0 +1,112 @@
+{
+  "n_samples": 8,
+  "n_groups": 8,
+  "bootstrap": "per-sample (no group ids given)",
+  "dice": [
+    0.12500000035882375,
+    2.0883108061377887e-10,
+    0.37500000033792935
+  ],
+  "iou": [
+    0.12500000035882375,
+    2.0883108061377887e-10,
+    0.37500000033792935
+  ],
+  "accuracy": [
+    0.25,
+    0.0,
+    0.625
+  ],
+  "sensitivity": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "specificity": [
+    1.0,
+    0.0,
+    1.0
+  ],
+  "precision_macro": [
+    0.125,
+    0.0,
+    0.3125
+  ],
+  "recall_macro": [
+    0.5,
+    0.0,
+    0.5
+  ],
+  "f1_macro": [
+    0.2,
+    0.0,
+    0.38461538461538464
+  ],
+  "precision_weighted": [
+    0.0625,
+    0.0,
+    0.390625
+  ],
+  "recall_weighted": [
+    0.25,
+    0.0,
+    0.625
+  ],
+  "f1_weighted": [
+    0.1,
+    0.0,
+    0.4807692307692308
+  ],
+  "det_precision": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "det_recall": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "det_f1": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "per_class": {
+    "diseased": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 6
+    },
+    "non_diseased": {
+      "precision": 0.25,
+      "recall": 1.0,
+      "f1": 0.4,
+      "support": 2
+    }
+  },
+  "confusion_matrix": [
+    [
+      0,
+      6
+    ],
+    [
+      0,
+      2
+    ]
+  ],
+  "roc_auc": 0.0,
+  "pr_auc_non_diseased": 0.19642857142857142,
+  "roc_auc_ci": [
+    0.0,
+    0.0
+  ],
+  "consistency_warnings": [],
+  "definitions": {
+    "dice_iou": "Pixel level, mean over test tiles. Prediction = union of kept instances/boxes (Faster R-CNN: filled boxes, a proxy); ground truth = union of expert polygons. Pixel-F1 equals Dice.",
+    "detection": "Region level, IoU>=0.5, class-agnostic greedy matching of predicted boxes to boxes of ground-truth connected regions; micro-averaged over all test tiles.",
+    "classification": "Tile level, diseased (positive) vs non-diseased. Precision/recall/F1 reported for the same averaging scheme (macro or weighted).",
+    "ci": "95% percentile CI, cluster bootstrap over slides/patients (1000 resamples)."
+  }
+}
