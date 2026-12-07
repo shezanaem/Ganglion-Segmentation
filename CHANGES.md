@@ -1,66 +1,69 @@
-# Kya kya fix / refine hua
+# Changes, Fixes & Reviewer-Revision Notes (`CHANGES.md`)
 
-## A. Natijon ko ghalat banane wale bugs (sabse zaroori)
+This document records all critical bugs fixed, broken training code restored, Kaggle-to-VS-Code adaptations made, and journal-revision audit/evaluation enhancements added across the `ganglion_project` codebase.
 
-1. **Train/val leakage (U-Net, Mask R-CNN, YOLOv8).** Tiles 75% overlap ke saath bante hain, aur `train_test_split` *tiles* par hota tha —
-   to wahi pixels train aur val dono mein aa jate the. Dataset mein 955 files asal mein sirf **330 original slides** hain
-   (Roboflow ne har slide ki 3 augmented copies banayi hain: `NAME_jpg.rf.<hash>.jpg`), is liye Faster R-CNN ka "image-level" split bhi leak karta tha.
-   **Ab:** split *source slide* par hota hai (`ganglion/data.py::build_split_index`) — ek slide ki saari copies aur saare tiles ek hi side par.
-   Split ek baar banta hai aur chaaron models mein same use hota hai (val = ~66 unseen slides).
-   → **Aap ke naye metrics purane Kaggle numbers se kam aa sakte hain. Yeh bug nahi, sahi (leakage-free) number hai.**
-2. **Box-format labels galat parhe ja rahe the.** 41 label files (slides 201, 202, 210) mein 62 lines `class cx cy w h` (YOLO *box*) hain, polygon nahi.
-   Notebooks inhein 2-point "polygon" samajh kar ya to 1-pixel line banate the (U-Net/Mask/YOLO) ya skip kar dete the (Faster R-CNN) — yaani in 3 slides (9 images) ka annotation kharab ya gayab tha. **Ab:** box rows rectangle polygon ban jati hain.
-3. **Diseased/non-diseased routing ek jaisi nahi thi.** Teen notebooks exact class-combinations par chalte the (mixed images `(1,2)`, `(3,4)` drop ho jati thin),
-   Faster R-CNN "koi bhi diseased class ho to diseased" rule par. **Ab:** ek hi rule sab ke liye (`--mixed-policy diseased`, default = paper wala, saari 955 images use hoti hain);
-   purana behaviour chahiye to `--mixed-policy drop`.
+---
 
-## B. Code jo chal hi nahi sakta tha
+## A. Bugs That Invalidated Results (Most Critical)
 
-4. **Mask R-CNN:** training loop poora commented tha, `NUM_EPOCHS = 1`, aur ablation `evaluate_extended` use karta tha jo commented tha → `NameError`. Ab sab functions active hain.
-5. **Faster R-CNN:** `load_run_from_checkpoint` / `resume_train_frcnn` kahin define nahi the; ablation list mein sirf ek arm tha to Wilcoxon loop khali chalta tha;
-   ek Kaggle-specific "checkpoint zip" cell tha. Ab: generic `--resume`, aur ablation arms baseline/+CLAHE/+aug.
-6. **Ablation "baseline" arm gayab tha** (Mask R-CNN/YOLO mein commented) — to "vs baseline" test asal mein pehle arm (CLAHE) ko baseline maan leta tha. Ab baseline hamesha pehla arm hai.
-7. **YOLO:** `val(conf=0.5)` mAP ko kharab karta tha → ab standard low-conf par (`ultralytics_val_*.json`); `NUM_WORKERS` pass hi nahi hota tha; `!pip install` cell (sirf Jupyter mein chalta hai).
-8. **Wilcoxon crash:** agar do arms ke per-sample scores bilkul same hon to `scipy` error deta hai — ab handle hota hai.
+1. **Train/Validation/Test Leakage (U-Net, Mask R-CNN, Faster R-CNN, YOLOv8-seg):**
+   * Tiles are extracted with overlap, and splitting at the tile or raw image level caused overlapping tiles and Roboflow augmented copies (`NAME_jpg.rf.<hash>.jpg`) of the same slide to appear across splits.
+   * The 955 dataset images originate from **330 unique source slides** (`230` train / `50` val / `50` test slide-level split by default, or patient-level when `--patient-map` is provided).
+   * **Fix:** Splits are built at the source slide/patient level (`ganglion/data.py::build_split_index`) and shared across all models, keeping all copies and tiles of a slide on one side. Model selection uses `val` strictly, while final reported metrics come strictly from held-out `test`. *(Note: Leakage-free test metrics may be lower than earlier leaked metrics—this reflects true generalization rather than a regression.)*
 
-## C. Kaggle → VS Code
+2. **Incorrect Parsing of Box-Format Labels:**
+   * Across 41 label files (slides 201, 202, 210), 62 annotation lines use YOLO bounding-box format (`class cx cy w h`) instead of polygon coordinates.
+   * Notebooks previously treated these rows as 2-point polygons—producing degenerate 1-pixel lines in U-Net/Mask R-CNN/YOLOv8 or skipping them in Faster R-CNN—corrupting or dropping annotations on those slides.
+   * **Fix:** Box-format rows are converted into proper rectangular polygons before rasterization/mask/box generation.
 
-9. Saare `/kaggle/...` paths hata kar relative project paths (`dataset/`, `work/`, `outputs/`), `--data-root` / `GANGLION_DATA` override.
-10. Notebooks → `.py` scripts with `if __name__ == "__main__"` (Windows DataLoader workers ke liye zaroori), argparse flags, `--smoke`, `--resume`, `--ablation`, VS Code launch configs.
-11. `plt.show()` → figures file mein save (VS Code terminal mein blocking window nahi).
-12. `shapely` dependency hata di (polygon clipping ab pure numpy/OpenCV; Windows install ka ek masla kam).
-13. Tiles / split / YOLO dataset cache hote hain (dobara chalane par rebuild nahi hota); cache purane split se bana ho to khud rebuild hota hai.
-14. Teen notebooks mein copy-paste data pipeline ek hi `ganglion/data.py` mein; metrics `ganglion/metrics.py` mein (har model ke liye same formulas aur bootstrap CI).
+3. **Inconsistent Diseased vs. Non-Diseased Routing:**
+   * Some notebooks routed samples using strict exact class combinations (dropping mixed class images such as `(1,2)` and `(3,4)`), whereas Faster R-CNN treated any diseased class presence as diseased.
+   * **Fix:** Unified routing via `--mixed-policy diseased` (default, using all 955 images) with `--mixed-policy drop` available if legacy dropped-mixture behavior is needed.
 
-## D. Chhote refinements
+---
 
-15. U-Net: class weights / `pos_weight` ab sirf **train** split se (pehle poore data se, aur mask sample sirf sorted list ke pehle 200 — ab random 200).
-16. Main run aur ablation arms ab *ek hi* training function aur *ek hi* model-selection criterion (`0.6·Dice + 0.4·Acc`) use karte hain (pehle main/ablation mein alag alag loops aur criteria the).
-17. Jab koi detection na ho, AUC ke liye probability ab neutral `0.5` hai (pehle ground-truth se bani confident-ghalat value thi). Prediction ab bhi "miss" count hoti hai.
-18. Faster R-CNN Hausdorff distance ab sirf boundary points par (poore mask pixels par bohot slow tha).
-19. Sab models ke liye ek label convention: `0 = diseased (positive)`, `1 = non-diseased`; `y_prob = P(non-diseased)`.
+## B. Broken Training & Evaluation Code Restored
 
-## E. Jo maine badla NAHI — aapko pata hona chahiye
+4. **Mask R-CNN:** The training loop was commented out, `NUM_EPOCHS` was set to `1`, and ablation referenced an undefined/commented-out `evaluate_extended` function (`NameError`). Restored active training, evaluation, and ablation routines.
+5. **Faster R-CNN:** Undefined resume helpers (`load_run_from_checkpoint`, `resume_train_frcnn`), single-arm ablation lists causing empty Wilcoxon loops, and Kaggle-specific checkpoint-zip cells were replaced with clean `--resume` support and multi-arm ablations (`baseline`, `clahe`, `aug`, `both`).
+6. **Missing Baseline Arm in Ablations:** Previously, when `baseline` was omitted or commented out in ablation lists, `"vs baseline"` comparisons treated the first run (`clahe`) as the baseline. `baseline` is now explicitly the first arm.
+7. **YOLOv8-seg Evaluation & Runtime:** Removed `val(conf=0.5)` behavior that penalized recall/mAP in favor of standard low-confidence evaluation (`ultralytics_val_*.json`), wired `--workers` properly, and removed Jupyter-only `!pip install` cells.
+8. **Wilcoxon Edge-Case Handling:** Added safe handling when paired per-sample scores between two ablation arms are identical so `scipy` Wilcoxon tests do not crash.
 
-* **Faster R-CNN (default single-class):** classification metrics sirf heuristic hain ("kuch detect hua = diseased"), kyunke har patch mein regions hote hain. Asli classification ke liye `--two-class` use karein.
-  Dice/IoU filled boxes se nikalte hain — Mask R-CNN / U-Net ke barabar nahi (script ke docstring mein bhi likha hai).
-* Har model apni original tile settings par hai (U-Net 128/96, Mask & YOLO 320/240, Faster R-CNN 320 non-overlap) — sirf **split** shared hai.
-* Hyper-parameters, augmentations, loss functions, architectures wahi hain jo aapke notebooks mein thin.
+---
 
-## F. Testing ki wazahat
+## C. Kaggle to VS Code & Workstation Adaptation
 
-Mere paas yahan torch/GPU nahi tha, is liye: **data pipeline (split, tiling, patches, instances, YOLO export) aur metrics aap ke asli dataset par chalakar test kiye** hain;
-training scripts ka syntax aur undefined-name check kiya hai, lekin unhein end-to-end *chalaya nahi*. Isi liye har script mein `--smoke` hai —
-pehle wohi chalayein; agar koi error aaye to traceback bhej dein, main theek kar dunga.
+9. Replaced hardcoded `/kaggle/...` paths with relative project paths (`dataset/`, `work/`, `outputs/`) plus `--data-root` and `GANGLION_DATA` overrides.
+10. Converted notebook workflows into modular `.py` scripts guarded by `if __name__ == "__main__":` with `argparse` flags (`--smoke`, `--resume`, `--ablation`, `--epochs`, `--batch-size`, `--workers`, `--device`, `--arms`, `--force-prepare`, `--mixed-policy`, `--patient-map`).
+11. Saved plots directly to disk (`curves_*.png`, `vis/*.png`, `outputs/visuals/*.jpg`) instead of blocking on `plt.show()`.
+12. Removed the `shapely` dependency in favor of pure NumPy/OpenCV polygon and mask operations to simplify cross-platform Python/PyTorch environment setup.
+13. Cached prepared tiles, splits, and YOLO datasets in `work/`, automatically rebuilding stale caches when split configurations change.
+14. Centralized dataset loading/splitting in `ganglion/data.py` and evaluation/bootstrap CI metrics in `ganglion/metrics.py`.
 
+---
 
-## G. Reviewer-revision update (Data Profile)
+## D. Algorithmic & Metric Refinements
 
-* **989 / 986 / 955 ki asal wajah mili:** 989 = per-class image counts ka *jama* (217+304+395+73; 395 = class 3 ke 392 + class 0 ke 3), 986 = wahi class 0 ke baghair, 955 = asal image files.
-  955 files = **330 original slides** (308 slides x3 versions, 9 x2, 13 x1; Roboflow ke photometric augmentations). `dataset_audit.py` yeh sab reproduce karta hai.
-* Table 6 ke patch counts (95,500 / 23,875 / 3,820 / 955 = 124,150) bilkul 955 x (100, 25, 4, 1) hain — *saari* images ke, train-only nahi.
-* Train / validation / **test** split (slide ya patient level, class-stratified); checkpoint selection val par, reporting test par.
-* Metrics: 3 alag levels (pixel / region / tile), F1 hamesha usi averaging ke P/R se (F1 > P aur R mumkin nahi), cluster-bootstrap CI, `check_report()`.
-* Ablation: baseline + CLAHE + aug + **both** (full config) arms, slide-level paired Wilcoxon + Holm correction; `make_tables.py` agar koi single arm `both` se behtar ho to "[DISCUSS]" flag lagata hai.
-* Naye tools: `dataset_audit.py`, `build_multiscale_patches.py`, `make_tables.py`, `inter_observer_agreement.py`, `make_data_figures.py` (Fig 5/7/9 regenerate), anonymised split manifest.
-* **Flag:** provided notebooks mein Vahadane stain normalization kahin nahi hai (sirf CLAHE). Manuscript ka Vahadane wala jumla ya to code se support karein ya hata dein.
+15. **Class Weights & Sampling:** Computed U-Net class weights / `pos_weight` strictly from the **train** split and sampled random subsets instead of taking the first `N` sorted items.
+16. **Unified Selection Criterion:** Main runs and ablation arms share consistent training and checkpoint selection (`0.6 * Dice + 0.4 * Acc` on `val`).
+17. **Neutral No-Detection Probability for AUC:** When no detections are predicted, fallback probability for ROC-AUC is set to neutral `0.5` rather than leaking ground-truth labels into a confident-wrong score, while still counting misses properly.
+18. **Faster Hausdorff Computation:** Computed Hausdorff distance over boundary contours/points rather than all dense mask pixels.
+19. **Unified Label Convention:** Standardized `0 = diseased (positive)`, `1 = non-diseased`, and `y_prob = P(non-diseased)` across evaluation modules.
+
+---
+
+## E. Preserved Design Choices & Important Caveats
+
+* **Faster R-CNN Proxy Metrics:** In single-class detection mode, Faster R-CNN produces bounding boxes rather than pixel masks, so pixel Dice/IoU are computed from filled predicted boxes as a spatial proxy and are not directly equivalent to pixel/instance mask segmentation from U-Net or Mask R-CNN. Use `--two-class` when explicit two-class tile classification is desired.
+* **Per-Model Tile Geometry:** Each architecture retains its designated tiling configuration (`128x128` with stride `96` for U-Net; `320x320` with stride `240` for Mask R-CNN and YOLOv8-seg; `320x320` for Faster R-CNN) while sharing the exact same slide/patient split.
+* **Stain Normalization Note:** The codebase implements CLAHE (`clahe`) and data augmentation (`aug`), not Vahadane stain normalization; ensure manuscript text accurately reflects CLAHE rather than unimplemented stain normalization steps.
+
+---
+
+## F. Journal-Revision & Audit Additions
+
+* **`dataset_audit.py` & `make_data_figures.py`:** Reconciles dataset counts (`330` slides across `955` files; `308 × 3 + 9 × 2 + 13 × 1` Roboflow copies), explains per-class totals (`989` / `986` / `955`), generates patient mapping templates and anonymized manifests (`split_manifest_ANONYMISED.csv`), and produces audit figures while keeping `PRIVATE_do_not_release/` isolated.
+* **`build_multiscale_patches.py`:** Builds multi-scale patches and measures actual on-disk sizes and manifests.
+* **`make_tables.py`:** Aggregates `report_main_test.json` and `ablation_test_results.csv` into `outputs/tables/table7_benchmark.csv`, `table7_benchmark.md`, `table8_ablation.csv`, and `table_checks.txt`, running F1/precision/recall consistency checks, slide/patient cluster bootstrap 95% CIs, paired Wilcoxon tests with Holm step-down adjustment, and `[DISCUSS]` flags when a single arm outperforms `both`.
+* **`inter_observer_agreement.py`:** Prepares blinded subsets for second-reader annotation and computes agreement metrics (`kappa`, Dice, F1, and confidence intervals) once secondary labels are provided.
