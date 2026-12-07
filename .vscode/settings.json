@@ -1,0 +1,8 @@
+{
+  "python.terminal.activateEnvironment": true,
+  "python.analysis.extraPaths": ["${workspaceFolder}"],
+  "python.analysis.typeCheckingMode": "off",
+  "files.exclude": { "**/__pycache__": true },
+  "search.exclude": { "work": true, "outputs": true, "dataset": true },
+  "terminal.integrated.scrollback": 20000
+}

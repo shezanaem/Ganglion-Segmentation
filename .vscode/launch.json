@@ -1,0 +1,266 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "0. Check environment",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/check_env.py",
+      "args": [],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      },
+      "justMyCode": true
+    },
+    {
+      "name": "1. Prepare data (inspect + all tiles)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/prepare_data.py",
+      "args": [
+        "--inspect",
+        "--all"
+      ],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      },
+      "justMyCode": true
+    },
+    {
+      "name": "U-Net: SMOKE test (1 epoch, tiny)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/train_unet.py",
+      "args": [
+        "--smoke"
+      ],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      },
+      "justMyCode": true
+    },
+    {
+      "name": "U-Net: full training",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/train_unet.py",
+      "args": [],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      },
+      "justMyCode": true
+    },
+    {
+      "name": "U-Net: ablation (baseline / CLAHE / aug)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/train_unet.py",
+      "args": [
+        "--ablation"
+      ],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      },
+      "justMyCode": true
+    },
+    {
+      "name": "U-Net: resume",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/train_unet.py",
+      "args": [
+        "--resume"
+      ],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      },
+      "justMyCode": true
+    },
+    {
+      "name": "Mask R-CNN: SMOKE test (1 epoch, tiny)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/train_maskrcnn.py",
+      "args": [
+        "--smoke"
+      ],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      },
+      "justMyCode": true
+    },
+    {
+      "name": "Mask R-CNN: full training",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/train_maskrcnn.py",
+      "args": [],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      },
+      "justMyCode": true
+    },
+    {
+      "name": "Mask R-CNN: ablation (baseline / CLAHE / aug)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/train_maskrcnn.py",
+      "args": [
+        "--ablation"
+      ],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      },
+      "justMyCode": true
+    },
+    {
+      "name": "Mask R-CNN: resume",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/train_maskrcnn.py",
+      "args": [
+        "--resume"
+      ],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      },
+      "justMyCode": true
+    },
+    {
+      "name": "Faster R-CNN: SMOKE test (1 epoch, tiny)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/train_fasterrcnn.py",
+      "args": [
+        "--smoke"
+      ],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      },
+      "justMyCode": true
+    },
+    {
+      "name": "Faster R-CNN: full training",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/train_fasterrcnn.py",
+      "args": [],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      },
+      "justMyCode": true
+    },
+    {
+      "name": "Faster R-CNN: ablation (baseline / CLAHE / aug)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/train_fasterrcnn.py",
+      "args": [
+        "--ablation"
+      ],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      },
+      "justMyCode": true
+    },
+    {
+      "name": "Faster R-CNN: resume",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/train_fasterrcnn.py",
+      "args": [
+        "--resume"
+      ],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      },
+      "justMyCode": true
+    },
+    {
+      "name": "YOLOv8-seg: SMOKE test (1 epoch, tiny)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/train_yolov8.py",
+      "args": [
+        "--smoke"
+      ],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      },
+      "justMyCode": true
+    },
+    {
+      "name": "YOLOv8-seg: full training",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/train_yolov8.py",
+      "args": [],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      },
+      "justMyCode": true
+    },
+    {
+      "name": "YOLOv8-seg: ablation (baseline / CLAHE / aug)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/train_yolov8.py",
+      "args": [
+        "--ablation"
+      ],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      },
+      "justMyCode": true
+    },
+    {
+      "name": "YOLOv8-seg: resume",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/train_yolov8.py",
+      "args": [
+        "--resume"
+      ],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      },
+      "justMyCode": true
+    }
+  ]
+}
