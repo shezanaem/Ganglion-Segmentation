@@ -13,3 +13,4 @@ runs/
 *.safetensors
 outputs/**/per_sample_*.csv
 outputs/**/preds/
+.sync_results.log

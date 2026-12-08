@@ -1,6 +1,5 @@
 [NOTE] Faster R-CNN has no mask head: its Dice/IoU use FILLED predicted boxes (a proxy) and its tile classification is a heuristic unless run with --two-class.
 [NOTE] Test-tile counts differ between models (different tiling: U-Net 128/96, Mask R-CNN & YOLO 320/240, Faster R-CNN 320 non-overlapping). The set of test SLIDES is identical -- say this in the paper.
-[missing] Faster R-CNN: /home/tempadmin2/Desktop/ganglion_project/outputs/fasterrcnn/ablation_test_results.csv (run the script with --ablation)
+[DISCUSS] Faster R-CNN: best Dice is 'clahe', not 'both' -> discuss in the paper (interaction / CIs overlap / p-values)
 [DISCUSS] YOLOv8-seg: best Dice is 'aug', not 'both' -> discuss in the paper (interaction / CIs overlap / p-values)
 [DISCUSS] U-Net: best Dice is 'aug', not 'both' -> discuss in the paper (interaction / CIs overlap / p-values)
-[missing] Mask R-CNN: /home/tempadmin2/Desktop/ganglion_project/outputs/maskrcnn/ablation_test_results.csv (run the script with --ablation)
